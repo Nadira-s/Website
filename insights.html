@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insights - HREV</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .help-btn {
+            border: 2px solid #6b7fda;
+            padding: 8px 25px;
+            border-radius: 8px;
+            color: #6b7fda;
+            font-weight: 500;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 60px 60px 80px;
+            display: flex;
+            gap: 60px;
+        }
+
+        /* Left Content */
+        .article-content {
+            flex: 1;
+            max-width: 650px;
+        }
+
+        .breadcrumb {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 30px;
+        }
+
+        .breadcrumb a {
+            color: #999;
+            text-decoration: none;
+        }
+
+        .breadcrumb span {
+            margin: 0 8px;
+        }
+
+        .article-title {
+            font-size: 36px;
+            color: #0a1e4d;
+            margin-bottom: 15px;
+            line-height: 1.3;
+            font-weight: 600;
+        }
+
+        .article-meta {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .article-author {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .article-author a {
+            color: #0a1e4d;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .article-image {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .article-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .article-text p {
+            margin-bottom: 20px;
+        }
+
+        .article-text a {
+            color: #4a90e2;
+            text-decoration: underline;
+        }
+
+        /* Right Sidebar */
+        .sidebar {
+            width: 400px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-title {
+            font-size: 28px;
+            color: #0a1e4d;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .news-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .news-item:last-child {
+            border-bottom: none;
+        }
+
+        .news-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .news-content {
+            flex: 1;
+        }
+
+        .news-title {
+            font-size: 16px;
+            color: #0a1e4d;
+            margin-bottom: 8px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .news-excerpt {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .news-author {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(90deg, #7b8fc9 0%, #6b7fda 100%);
+            padding: 40px 60px;
+            color: white;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            flex: 1;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #0000b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .footer-social-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        /* Decorative Elements */
+        .deco-squares {
+            position: fixed;
+            top: 150px;
+            right: 50px;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .deco-square {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #7b8fc9, #6b7fda);
+            margin-bottom: 20px;
+            border-radius: 15px;
+            transform: rotate(15deg);
+        }
+
+        .deco-square:nth-child(2) {
+            width: 90px;
+            height: 90px;
+            margin-left: 40px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative Elements -->
+    <div class="deco-squares">
+        <div class="deco-square"></div>
+        <div class="deco-square"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <div>
+                <div style="display: flex; align-items: baseline;">
+                    <span style="font-size: 36px; font-weight: bold; color: #0000a0;">HR</span>
+                    <span style="font-size: 36px; font-weight: bold; color: #0000a0; font-style: italic;">e</span>
+                    <span style="font-size: 36px; font-weight: bold; color: #0000a0;">V</span>
+                </div>
+                <div style="font-size: 9px; color: #0000a0; margin-top: -8px; text-align: center;">Human Revolution</div>
+            </div>
+        </div>
+        <nav>
+            <a href="#">Products</a>
+            <a href="#">Information</a>
+            <a href="#">Contact us</a>
+            <a href="#" class="help-btn">Помощь</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Left Article Content -->
+        <div class="article-content">
+            <div class="breadcrumb">
+                <a href="#">Home</a>
+                <span>></span>
+                <span>News</span>
+            </div>
+
+            <h1 class="article-title">The Scalability Solution: Understanding Layer One vs. Layer Two Blockchains</h1>
+            
+            <div class="article-meta">20 Sep 2022 • 400pm</div>
+            <div class="article-author">by <a href="#">Alex House</a></div>
+
+            <img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=800&h=500&fit=crop" alt="Bitcoin cryptocurrency" class="article-image">
+
+            <div class="article-text">
+                <p>Layer one or L1 refers to a base blockchain protocol like Bitcoin or Ethereum. These networks operate on a decentralized ledger secured by <a href="#">proof-of-work (PoW) mining</a> or <a href="#">proof-of-stake (PoS) staking</a>. L1 chains such as Bitcoin and Ethereum offer unparalleled security. However, during peak times, both of these chains grapple with sluggish transaction speeds and steep fees.</p>
+
+                <p>Developers from several L1 networks are working to improve layer one scaling through methods like <a href="#">increasing</a> block size, <a href="#">sharding</a>, and <a href="#">introducing</a> proof-of-stake consensus. However, substantial layer one upgrades require coordination among node operators and can take years to implement. Some blockchains intend to use L2 protocols as either a temporary or long-term solution.</p>
+
+                <p>Bitcoin's Lightning Network (LN) is a second-layer scaling solution designed to facilitate faster, low-cost transactions on the Bitcoin blockchain (L1). It operates on top of Bitcoin's base layer, allowing for instant payments by circumventing the need for block confirmations.</p>
+
+                <p>Transactions on the Lightning Network occur off-chain in payment channels between users. Only channel open and close transactions are recorded on the Bitcoin blockchain. Participants can transact multiple times within these channels, reducing congestion and fees on L1.</p>
+
+                <p>Critics target LN for its prevalent use of custodial wallets, as these demand users place trust in third parties to handle their money. Moreover, the off-chain method poses a risk: without proper backup, it could trigger an irrevocable loss of funds.</p>
+
+                <p>Loopring uses zero-knowledge rollups (ZK-rollups) to batch hundreds of transactions off-chain and generate a cryptographic proof verifying their validity. This proof is submitted to layer one (Ethereum), avoiding the need to process each transaction on-chain.</p>
+
+                <p>Polygon ZKEVM also uses ZK-rollup technology to offer high throughput Ethereum transactions with lower fees. On the risk side, some believe that relying heavily on ZK-rollups can introduce <a href="#">centralization risks</a> as validators and sequencers become key to the system.</p>
+            </div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="sidebar">
+            <h2 class="sidebar-title">More News</h2>
+
+            <div class="news-item">
+                <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=200&h=200&fit=crop" alt="Code" class="news-image">
+                <div class="news-content">
+                    <div class="news-title">U.S. downs suspected Chinese spy balloon</div>
+                    <div class="news-excerpt">China called the vessel's downing "an excessive reaction" and said it "retains the right to respond...</div>
+                    <div class="news-author">Craig Bator - 27 Dec 2020</div>
+                </div>
+            </div>
+
+            <div class="news-item">
+                <img src="https://images.unsplash.com/photo-1621416894569-0f39ed31d247?w=200&h=200&fit=crop" alt="Bitcoin" class="news-image">
+                <div class="news-content">
+                    <div class="news-title">U.S. downs suspected Chinese spy balloon</div>
+                    <div class="news-excerpt">China called the vessel's downing "an excessive reaction" and said it "retains the right to respond...</div>
+                    <div class="news-author">Craig Bator - 27 Dec 2020</div>
+                </div>
+            </div>
+
+            <div class="news-item">
+                <img src="https://images.unsplash.com/photo-1605792657660-596af9009e82?w=200&h=200&fit=crop" alt="Coins" class="news-image">
+                <div class="news-content">
+                    <div class="news-title">U.S. downs suspected Chinese spy balloon</div>
+                    <div class="news-excerpt">China called the vessel's downing "an excessive reaction" and said it "retains the right to respond...</div>
+                    <div class="news-author">Craig Bator - 27 Dec 2020</div>
+                </div>
+            </div>
+
+            <div class="news-item">
+                <img src="https://images.unsplash.com/photo-1621504450181-5d356f61d307?w=200&h=200&fit=crop" alt="Litecoin" class="news-image">
+                <div class="news-content">
+                    <div class="news-title">U.S. downs suspected Chinese spy balloon</div>
+                    <div class="news-excerpt">China called the vessel's downing "an excessive reaction" and said it "retains the right to respond...</div>
+                    <div class="news-author">Craig Bator - 27 Dec 2020</div>
+                </div>
+            </div>
+
+            <div class="news-item">
+                <img src="https://images.unsplash.com/photo-1639322537228-f710d846310a?w=200&h=200&fit=crop" alt="Digital" class="news-image">
+                <div class="news-content">
+                    <div class="news-title">U.S. downs suspected Chinese spy balloon</div>
+                    <div class="news-excerpt">China called the vessel's downing "an excessive reaction" and said it "retains the right to respond...</div>
+                    <div class="news-author">Craig Bator - 27 Dec 2020</div>
+                </div>
+            </div>
+
+            <div class="news-item">
+                <img src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?w=200&h=200&fit=crop" alt="Crypto" class="news-image">
+                <div class="news-content">
+                    <div class="news-title">U.S. downs suspected Chinese spy balloon</div>
+                    <div class="news-excerpt">China called the vessel's downing "an excessive reaction" and said it "retains the right to respond...</div>
+                    <div class="news-author">Craig Bator - 27 Dec 2020</div>
+                </div>
+            </div>
+
+            <div class="news-item">
+                <img src="https://images.unsplash.com/photo-1642104704074-907c0698b98d?w=200&h=200&fit=crop" alt="Mobile" class="news-image">
+                <div class="news-content">
+                    <div class="news-title">U.S. downs suspected Chinese spy balloon</div>
+                    <div class="news-excerpt">China called the vessel's downing "an excessive reaction" and said it "retains the right to respond...</div>
+                    <div class="news-author">Craig Bator - 27 Dec 2020</div>
+                </div>
+            </div>
+
+            <div class="news-item">
+                <img src="https://images.unsplash.com/photo-1620321023374-d1a68fbc720d?w=200&h=200&fit=crop" alt="NFT" class="news-image">
+                <div class="news-content">
+                    <div class="news-title">U.S. downs suspected Chinese spy balloon</div>
+                    <div class="news-excerpt">China called the vessel's downing "an excessive reaction" and said it "retains the right to respond...</div>
+                    <div class="news-author">Craig Bator - 27 Dec 2020</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div style="display: flex; align-items: baseline;">
+                    <span style="font-size: 48px; font-weight: bold;">HR</span>
+                    <span style="font-size: 48px; font-weight: bold; font-style: italic;">e</span>
+                    <span style="font-size: 48px; font-weight: bold;">V</span>
+                </div>
+                <div style="font-size: 11px; margin-top: -10px;">Human Revolution</div>
+            </div>
+
+            <div class="footer-copyright">
+                <div style="margin-bottom: 15px;">Copyright © 2026 HREV. All rights reserved.</div>
+                <div class="footer-links">
+                    <a href="#">About Us</a>
+                    <span>|</span>
+                    <a href="#">Products</a>
+                    <span>|</span>
+                    <a href="#">Insights</a>
+                    <span>|</span>
+                    <a href="#">Contact Us</a>
+                    <span>|</span>
+                    <a href="#">Mission</a>
+                </div>
+            </div>
+
+            <div class="footer-social">
+                <div class="footer-social-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </div>
+                <div class="footer-social-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                </div>
+                <div class="footer-social-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
